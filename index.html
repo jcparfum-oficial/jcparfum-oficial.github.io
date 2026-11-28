@@ -129,10 +129,23 @@ section.cat{padding:58px 0 20px}
 .ch span{color:var(--muted);font-size:15px}
 
 /* sacola lateral */
-aside.bag{position:fixed;top:14px;right:14px;bottom:14px;width:var(--bagw);max-width:calc(100vw - 28px);background:var(--cream);border:1px solid var(--line);border-radius:30px;box-shadow:0 20px 60px rgba(40,34,20,.28);display:flex;flex-direction:column;transform:translateX(calc(100% + 30px));transition:transform .3s ease;z-index:50}
-body.bag-open aside.bag{transform:none}
-.bag header{display:flex;align-items:center;justify-content:space-between;padding:20px 24px 14px;border-bottom:1px solid var(--line)}
-.bag header h4{font-family:var(--serif);font-size:28px;color:var(--forest);font-weight:600}
+aside.bag{position:fixed;top:14px;right:14px;bottom:14px;width:var(--bagw);max-width:calc(100vw - 28px);background:var(--cream);border:1px solid var(--line);border-radius:30px;box-shadow:0 20px 60px rgba(40,34,20,.28);display:flex;flex-direction:column;transform:translateX(calc(100% + 40px));opacity:0;pointer-events:none;transition:transform .28s ease,opacity .2s ease;z-index:50}
+body.bag-open aside.bag{transform:none;opacity:1;pointer-events:auto}
+.bag header{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:18px 22px 14px;border-bottom:1px solid var(--line)}
+.bag header h4{font-family:var(--serif);font-size:27px;color:var(--forest);font-weight:600}
+.bag-hbtns{display:flex;align-items:center;gap:8px}
+.minbtn{padding:8px 14px;border-radius:999px;background:var(--sand);color:var(--forest);font-size:13px;font-weight:600;border:1px solid var(--line)}
+.minbtn:hover{background:var(--gold2)}
+.keepbtn{width:100%;margin-top:8px;padding:12px;border-radius:999px;border:1.5px solid var(--gold);background:transparent;color:var(--forest);font-weight:600;font-size:14px;text-align:center}
+.keepbtn:hover{background:var(--gold2)}
+.bagbar{position:fixed;right:20px;bottom:20px;background:var(--forest);color:#f6eedc;border:2px solid var(--gold2);border-radius:999px;padding:12px 22px;display:flex;align-items:center;gap:12px;box-shadow:0 14px 36px rgba(30,28,22,.35);z-index:45;font-weight:600;font-size:15px;transform:translateY(140%);opacity:0;pointer-events:none;transition:transform .25s ease,opacity .2s}
+.bagbar.show{transform:none;opacity:1;pointer-events:auto}
+body.bag-open .bagbar{transform:translateY(140%);opacity:0;pointer-events:none}
+.bagbar .bcount{background:var(--gold2);color:var(--ink);min-width:26px;height:26px;border-radius:50%;display:grid;place-items:center;font-weight:700;font-size:14px}
+.bagbar .bopen{background:var(--gold2);color:var(--ink);padding:7px 14px;border-radius:999px;font-size:13px;font-weight:700}
+.toast-add{position:fixed;left:50%;top:20px;transform:translateX(-50%) translateY(-20px);background:var(--forest);color:#f6eedc;border:1px solid var(--gold2);padding:12px 20px;border-radius:999px;font-size:15px;font-weight:500;box-shadow:0 12px 30px rgba(0,0,0,.25);display:flex;align-items:center;gap:12px;opacity:0;pointer-events:none;transition:opacity .22s,transform .22s;z-index:60;max-width:92vw}
+.toast-add.on{opacity:1;transform:translateX(-50%) translateY(0);pointer-events:auto}
+.toast-add button{background:var(--gold2);color:var(--ink);padding:6px 14px;border-radius:999px;font-weight:700;font-size:13px;white-space:nowrap}
 .iconbtn{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;background:var(--sand)}
 .iconbtn:hover{background:var(--gold2)}
 .bag .items{flex:1;overflow:auto;padding:8px 24px;min-height:150px}
@@ -174,7 +187,7 @@ footer p,footer li{font-size:15px;list-style:none;margin-bottom:4px}
 .fine a{opacity:.6}
 .fine a:hover{opacity:1}
 
-@media (min-width:1280px){ body.bag-open{padding-right:calc(var(--bagw) + 28px)} body.bag-open .bagbtn{right:calc(var(--bagw) + 52px)} }
+@media (min-width:1060px){ body.bag-open{padding-right:calc(var(--bagw) + 28px)} body.bag-open .bagbtn{right:calc(var(--bagw) + 52px)} }
 @media (max-width:860px){
   .card{grid-template-columns:1fr}
   .pic{padding:22px 40px 10px}
@@ -190,7 +203,8 @@ footer p,footer li{font-size:15px;list-style:none;margin-bottom:4px}
   .tools input{width:100%}
   .tools .right{width:100%}
   .tools .right select{flex:1}
-  aside.bag{top:auto;left:10px;right:10px;bottom:10px;width:auto;max-width:none;max-height:80vh;transform:translateY(calc(100% + 30px))}
+  aside.bag{top:auto;left:10px;right:10px;bottom:10px;width:auto;max-width:none;max-height:80vh;transform:translateY(calc(100% + 40px))}
+  .bagbar{left:14px;right:14px;bottom:14px;justify-content:space-between}
 }
 </style>
 </head>
@@ -199,7 +213,7 @@ footer p,footer li{font-size:15px;list-style:none;margin-bottom:4px}
 
 <header class="top">
   <div class="wrap">
-    <div class="logo"><img src="assets/img/logo.webp" alt="JC PARFUM"></div>
+    <div class="logo"><img src="assets/img/logo.webp" alt="JC PARFUM" onerror="if(!this.dataset.r){this.dataset.r=1;this.src='logo.webp'}"></div>
     <div class="brandname">JC PARFUM</div>
     <div class="tag">Perfumaria árabe · Macapá, Amapá</div>
     <button class="bagbtn" id="openBag" aria-label="Abrir sacola">
@@ -267,12 +281,221 @@ footer p,footer li{font-size:15px;list-style:none;margin-bottom:4px}
 </footer>
 
 <aside class="bag" id="bag" aria-label="Sacola">
-  <header><h4>Sua sacola</h4><button class="iconbtn" id="closeBag" aria-label="Fechar sacola"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M5 5l14 14M19 5L5 19"/></svg></button></header>
+  <header>
+    <h4>Sua sacola</h4>
+    <div class="bag-hbtns">
+      <button type="button" class="minbtn" id="minBag">Minimizar</button>
+      <button type="button" class="iconbtn" id="closeBag" aria-label="Minimizar sacola"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M5 5l14 14M19 5L5 19"/></svg></button>
+    </div>
+  </header>
   <div class="items" id="items"></div>
   <div class="foot" id="foot"></div>
 </aside>
+<button type="button" class="bagbar" id="bagBar" aria-label="Abrir sacola">
+  <span class="bcount" id="bcount">0</span>
+  <span id="btext">Sacola · R$ 0,00</span>
+  <span class="bopen">Ver sacola</span>
+</button>
+<div class="toast-add" id="toastAdd"><span id="toastTxt"></span><button type="button" id="toastBagBtn">Ver sacola</button></div>
 
-<script src="assets/catalog.js"></script>
+<script>
+/* JC PARFUM - dados do catálogo, configurações, vendas e armazenamento (index.html e admin.html) */
+(function () {
+  var MEM = {};
+  var store = {
+    get: function (k) { try { return localStorage.getItem(k); } catch (e) { return MEM[k] || null; } },
+    set: function (k, v) { try { localStorage.setItem(k, v); } catch (e) { MEM[k] = v; } },
+    del: function (k) { try { localStorage.removeItem(k); } catch (e) { delete MEM[k]; } }
+  };
+
+  var KEY = 'jc_parfum_catalog_v3';
+  var KEY_SET = 'jc_parfum_settings_v3';
+  var KEY_SALES = 'jc_parfum_sales_v3';
+
+  var DEFAULT_SETTINGS = {
+    whatsapp: '559681197608',
+    instagram: 'jc.perfumesarabe',
+    maxInstallments: 2,
+    payPix: true, payCash: true, payDebit: true, payCredit: true,
+    banner: '',
+    deliveryNote: 'Retirada ou entrega em Macapá: combinamos tudo pelo WhatsApp.'
+  };
+
+  var DEFAULT_PRODUCTS = [
+    {
+      id: 'bareeq-al-dhahab', name: 'Bareeq Al Dhahab', brand: 'Al Wataniah', category: 'Unissex',
+      volume: '100 ml · Eau de Parfum',
+      image: 'assets/img/bareeq-al-dhahab.webp',
+      images: ['assets/img/bareeq-al-dhahab.webp', 'assets/img/bareeq-al-dhahab-2.webp'],
+      price: 250, priceInstallment: 275, cost: null, stock: 0, preorder: true, active: true, featured: true,
+      promo: null, review: false,
+      notes: { top: 'Rosa, açafrão, pimenta', heart: 'Oud, caramelo, patchouli, flores', base: 'Almíscar, incenso, âmbar, resinas' },
+      desc: 'Perfume árabe oriental e dourado, quente e envolvente. Mistura açafrão, caramelo e oud com fundo de âmbar e incenso. Ideal para a noite e ocasiões especiais.'
+    },
+    {
+      id: 'al-noble-wazeer', name: 'Al Noble Wazeer', brand: 'Lattafa', category: 'Unissex',
+      volume: '100 ml · Eau de Parfum',
+      image: 'assets/img/al-noble-wazeer.webp',
+      images: ['assets/img/al-noble-wazeer.webp', 'assets/img/al-noble-wazeer-2.webp'],
+      price: 300, priceInstallment: 335, cost: null, stock: 0, preorder: true, active: true, featured: true,
+      promo: null, review: false,
+      notes: { top: 'Maçã, conhaque, noz-moscada, açafrão', heart: 'Uísque, carvalho, cedro, sândalo', base: 'Almíscar, mirra, ambroxan, baunilha' },
+      desc: 'Frasco de veludo com tampa de cervo dourado. Fragrância amadeirada e licorosa, com notas de conhaque, madeiras nobres e baunilha. Forte e sofisticada.'
+    },
+    {
+      id: 'khamrah', name: 'Khamrah', brand: 'Lattafa', category: 'Unissex',
+      volume: '100 ml · Eau de Parfum',
+      image: 'assets/img/khamrah.webp',
+      images: ['assets/img/khamrah.webp', 'assets/img/khamrah-2.webp'],
+      price: 380, priceInstallment: 410, cost: null, stock: 0, preorder: true, active: true, featured: true,
+      promo: null, review: false,
+      notes: { top: 'Bergamota, canela, noz-moscada', heart: 'Tâmaras, praliné, tuberosa, lírio-do-vale', base: 'Baunilha, fava tonka, benjoim, mirra' },
+      desc: 'Um dos perfumes árabes mais famosos do mundo. Doce e especiado, combina canela, tâmaras, praliné e baunilha em um frasco de vidro lapidado. Alta fixação.'
+    },
+    {
+      id: 'sabah-al-ward', name: 'Sabah Al Ward', brand: 'Al Wataniah', category: 'Feminino',
+      volume: '100 ml · Eau de Parfum',
+      image: 'assets/img/sabah-al-ward.webp',
+      images: ['assets/img/sabah-al-ward.webp', 'assets/img/sabah-al-ward-2.webp'],
+      price: 250, priceInstallment: 280, cost: null, stock: 0, preorder: true, active: true, featured: false,
+      promo: null, review: false,
+      notes: { top: 'Pimenta rosa, tangerina, flor de laranjeira', heart: 'Cacau, jasmim sambac', base: 'Baunilha, fava tonka' },
+      desc: 'Floral adocicado e elegante. Abre com tangerina e pimenta rosa, evolui para flor de laranjeira e cacau, e finaliza com baunilha cremosa.'
+    },
+    {
+      id: 'attar-al-wesal', name: 'Attar Al Wesal', brand: 'Al Wataniah', category: 'Unissex',
+      volume: '100 ml · Eau de Parfum',
+      image: 'assets/img/attar-al-wesal.webp',
+      images: ['assets/img/attar-al-wesal.webp', 'assets/img/attar-al-wesal-2.webp'],
+      price: 310, priceInstallment: 340, cost: null, stock: 0, preorder: true, active: true, featured: false,
+      promo: null, review: false,
+      notes: { top: 'Pera, lavanda, hortelã, bergamota, limão', heart: 'Canela, sálvia, cominho', base: 'Notas amadeiradas e âmbar' },
+      desc: 'Aromático e especiado de grande presença. Começa fresco com pera, lavanda e hortelã e esquenta na pele com canela, madeiras e âmbar.'
+    },
+    {
+      id: 'european', name: 'European', brand: 'Linha árabe', category: 'Feminino',
+      volume: '100 ml · Eau de Parfum',
+      image: 'assets/img/european.webp',
+      images: ['assets/img/european.webp', 'assets/img/european-2.webp'],
+      price: 224, priceInstallment: 264, cost: null, stock: 0, preorder: true, active: true, featured: false,
+      promo: null, review: true,
+      notes: { top: 'Framboesa e flor de cerejeira', heart: 'Orquídea', base: 'Almíscar' },
+      desc: 'Floral frutado feminino e envolvente, com abertura de framboesa, coração de orquídea e fundo macio de almíscar.'
+    },
+    {
+      id: 'special-oud', name: 'Special Oud', brand: 'Al Wataniah', category: 'Unissex',
+      volume: '100 ml · Eau de Parfum',
+      image: 'assets/img/special-oud.webp',
+      images: ['assets/img/special-oud-2.webp', 'assets/img/special-oud.webp'],
+      price: null, priceInstallment: null, cost: null, stock: 2, preorder: true, active: true, featured: false,
+      promo: null, review: false,
+      notes: { top: 'Couro, açafrão, pêssego, caramelo, frutas vermelhas', heart: 'Madeiras, pimenta rosa, óleo de cipriol', base: 'Oud, baunilha, benjoim, almíscar' },
+      desc: 'Clássico oriental amadeirado da Al Wataniah. Combina oud, couro, açafrão e caramelo em uma fragrância intensa e luxuosa.'
+    },
+    {
+      id: 'luminous-vivid', name: 'Luminous Vivid', brand: 'Maison Alhambra', category: 'Masculino',
+      volume: '100 ml · Eau de Parfum',
+      image: 'assets/img/luminous-vivid.webp',
+      images: ['assets/img/luminous-vivid-2.webp', 'assets/img/luminous-vivid.webp'],
+      price: null, priceInstallment: null, cost: null, stock: 2, preorder: true, active: true, featured: false,
+      promo: null, review: false,
+      notes: { top: 'Toranja, bergamota, groselha negra', heart: 'Tangerina verde, vetiver', base: 'Madeira seca, âmbar, cashmere' },
+      desc: 'Cítrico aromático moderno e vibrante. Traz toranja, bergamota e vetiver sobre uma base elegante de madeiras secas e âmbar.'
+    },
+    {
+      id: 'avant-ruby', name: 'Avant Ruby', brand: 'Maison Alhambra', category: 'Feminino',
+      volume: '100 ml · Eau de Parfum',
+      image: 'assets/img/avant-ruby.webp',
+      images: ['assets/img/avant-ruby-2.webp', 'assets/img/avant-ruby.webp'],
+      price: null, priceInstallment: null, cost: null, stock: 2, preorder: true, active: true, featured: false,
+      promo: null, review: false,
+      notes: { top: 'Tangerina, bergamota, limão siciliano', heart: 'Rosa, violeta, cashmere', base: 'Âmbar e baunilha' },
+      desc: 'Perfume feminino luminoso e romântico. Une frutas cítricas a um coração aveludado de rosa, violeta e madeira cashmere.'
+    },
+    {
+      id: 'silver-scent', name: 'Silver Scent', brand: 'Jacques Bogart', category: 'Masculino',
+      volume: '100 ml · Eau de Toilette',
+      image: 'assets/img/silver-scent.webp',
+      images: ['assets/img/silver-scent-2.webp', 'assets/img/silver-scent.webp'],
+      price: null, priceInstallment: null, cost: null, stock: 2, preorder: true, active: true, featured: false,
+      promo: null, review: false,
+      notes: { top: 'Limão, flor de laranjeira', heart: 'Gerânio, lavanda, coentro, noz-moscada, alecrim, cardamomo', base: 'Teca, lichia, fava tonka, vetiver' },
+      desc: 'Clássico masculino francês de grande projeção. Mistura limão e flor de laranjeira com lavanda, especiarias, fava tonka e madeiras.'
+    },
+    {
+      id: 'hopeful', name: 'Hopeful', brand: 'Mega Collection', category: 'Feminino',
+      volume: '100 ml · Eau de Parfum',
+      image: 'assets/img/hopeful.webp',
+      images: ['assets/img/hopeful-2.webp', 'assets/img/hopeful.webp'],
+      price: null, priceInstallment: null, cost: null, stock: 2, preorder: true, active: true, featured: false,
+      promo: null, review: true,
+      notes: { top: 'Frutas e cítricos frescos', heart: 'Flores suaves', base: 'Almíscar e notas suaves' },
+      desc: 'Fragrância feminina leve, frutada e floral, ótima para o uso diário e dias quentes.'
+    }
+  ];
+
+  function clone(o) { return JSON.parse(JSON.stringify(o)); }
+
+  function normalize(p) {
+    var d = {
+      id: '', name: '', brand: '', category: 'Unissex', volume: '100 ml', image: '', images: [],
+      price: null, priceInstallment: null, cost: null, stock: 0, preorder: true, active: true, featured: false,
+      promo: null, review: false, notes: { top: '', heart: '', base: '' }, desc: ''
+    };
+    for (var k in d) if (p[k] === undefined) p[k] = d[k];
+    p.notes = p.notes || { top: '', heart: '', base: '' };
+    if (!Array.isArray(p.images) || !p.images.length) p.images = p.image ? [p.image] : [];
+    p.image = p.images[0] || p.image || '';
+    p.stock = Math.max(0, parseInt(p.stock, 10) || 0);
+    ['price', 'priceInstallment', 'cost'].forEach(function (f) {
+      var v = p[f];
+      p[f] = (v === null || v === '' || isNaN(Number(v)) || Number(v) <= 0) ? null : Number(v);
+    });
+    return p;
+  }
+
+  function loadCatalog() {
+    var raw = store.get(KEY);
+    if (raw) { try { return JSON.parse(raw).map(normalize); } catch (e) {} }
+    return clone(DEFAULT_PRODUCTS).map(normalize);
+  }
+  function saveCatalog(list) { store.set(KEY, JSON.stringify(list)); }
+  function loadSettings() {
+    var s = clone(DEFAULT_SETTINGS), raw = store.get(KEY_SET);
+    if (raw) { try { var o = JSON.parse(raw); for (var k in o) s[k] = o[k]; } catch (e) {} }
+    return s;
+  }
+  function saveSettings(s) { store.set(KEY_SET, JSON.stringify(s)); }
+  function loadSales() {
+    var raw = store.get(KEY_SALES);
+    if (raw) { try { var a = JSON.parse(raw); if (Array.isArray(a)) return a; } catch (e) {} }
+    return [];
+  }
+  function saveSales(a) { store.set(KEY_SALES, JSON.stringify(a)); }
+
+  function pricing(p) {
+    var promo = !!(p.promo && p.promo.active && (p.promo.price || p.promo.priceInstallment));
+    return {
+      onPromo: promo,
+      label: promo ? (p.promo.label || 'Promoção') : '',
+      cash: promo && p.promo.price ? p.promo.price : p.price,
+      inst: promo && p.promo.priceInstallment ? p.promo.priceInstallment : p.priceInstallment,
+      oldCash: promo ? p.price : null, oldInst: promo ? p.priceInstallment : null
+    };
+  }
+  function money(v) { return 'R$ ' + Number(v || 0).toFixed(2).replace('.', ',').replace(/\B(?=(\d{3})+(?!\d))/g, '.'); }
+
+  window.JC = {
+    store: store, KEY: KEY, KEY_SET: KEY_SET, KEY_SALES: KEY_SALES,
+    DEFAULT_PRODUCTS: DEFAULT_PRODUCTS, DEFAULT_SETTINGS: DEFAULT_SETTINGS,
+    loadCatalog: loadCatalog, saveCatalog: saveCatalog,
+    loadSettings: loadSettings, saveSettings: saveSettings,
+    loadSales: loadSales, saveSales: saveSales,
+    normalize: normalize, pricing: pricing, money: money, clone: clone
+  };
+})();
+
+</script>
 <script>
 (function(){
   var S = JC.loadSettings(), P = JC.loadCatalog().filter(function(p){return p.active!==false;});
@@ -358,10 +581,22 @@ footer p,footer li{font-size:15px;list-style:none;margin-bottom:4px}
       '<div class="act"><a class="btn wap" target="_blank" rel="noopener" href="'+ask+'">Perguntar no WhatsApp</a>'+btn+'</div></div></div></article>';
   }
 
-  /* troca de foto e adicionar à sacola */
-  function openBag(o){ document.body.classList.toggle('bag-open', o); }
+  /* troca de foto, adicionar à sacola e minimizar/continuar comprando */
+  var toastTimer;
+  function openBag(o){ document.body.classList.toggle('bag-open', !!o); }
+  function showAddToast(msg){
+    $('#toastTxt').textContent = msg;
+    $('#toastAdd').classList.add('on');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ $('#toastAdd').classList.remove('on'); }, 3200);
+  }
   $('#openBag').onclick=function(){openBag(!document.body.classList.contains('bag-open'))};
   $('#closeBag').onclick=function(){openBag(false)};
+  $('#minBag').onclick=function(){openBag(false)};
+  $('#bagBar').onclick=function(){$('#toastAdd').classList.remove('on');openBag(true)};
+  $('#toastBagBtn').onclick=function(){$('#toastAdd').classList.remove('on');openBag(true)};
+  document.addEventListener('keydown',function(e){if(e.key==='Escape')openBag(false)});
+
   $('#list').addEventListener('click',function(e){
     var th=e.target.closest('[data-th]');
     if(th){
@@ -370,8 +605,19 @@ footer p,footer li{font-size:15px;list-style:none;margin-bottom:4px}
     }
     var b=e.target.closest('[data-add]'); if(!b) return;
     var p=byId(b.dataset.add), st=stockInfo(p), it=bag.filter(function(x){return x.id===p.id})[0];
-    if (it){ if(it.q<st.max) it.q++; } else bag.push({id:p.id,q:1});
-    saveBag(); renderBag(); openBag(true);
+    if (it){
+      if(it.q<st.max){ it.q++; }
+      else { showAddToast('Limite disponível em estoque atingido ('+st.max+' un.)'); return; }
+    } else {
+      bag.push({id:p.id,q:1});
+    }
+    saveBag(); renderBag();
+    var orig = b.textContent;
+    b.textContent = 'Adicionado (' + (it ? it.q : 1) + ')';
+    setTimeout(function(){ b.textContent = orig; }, 1100);
+    if (!document.body.classList.contains('bag-open')) {
+      showAddToast(p.name + ' adicionado à sacola');
+    }
   });
 
   function methods(){
@@ -394,8 +640,11 @@ footer p,footer li{font-size:15px;list-style:none;margin-bottom:4px}
     var maxI=Math.max(1,parseInt(S.maxInstallments,10)||1); if(pay.inst>maxI) pay.inst=maxI;
     var c=calc();
     $('#count').textContent=c.n;
+    $('#bcount').textContent=c.n;
+    $('#btext').textContent='Sacola · '+(c.total>0?money(c.total):(c.unpriced?'A consultar':'R$ 0,00'));
+    $('#bagBar').classList.toggle('show', c.n>0);
     if(!bag.length){
-      $('#items').innerHTML='<div class="bagempty">Sua sacola está vazia.<br>Escolha um perfume na coleção.</div>';
+      $('#items').innerHTML='<div class="bagempty">Sua sacola está vazia.<br>Escolha um perfume na coleção.<div style="margin-top:16px"><button type="button" class="keepbtn" data-keep="1">Ver perfumes</button></div></div>';
       $('#foot').innerHTML=''; return;
     }
     $('#items').innerHTML=bag.map(function(it){
@@ -416,7 +665,8 @@ footer p,footer li{font-size:15px;list-style:none;margin-bottom:4px}
       '<div class="two"><div class="field"><label>Seu nome (opcional)</label><input id="cname" value="'+esc(pay.name)+'" placeholder="Nome"></div><div class="field"><label>Recebimento</label><select id="deliv"><option'+(pay.delivery==='Retirada'?' selected':'')+'>Retirada</option><option'+(pay.delivery==='Entrega em Macapá'?' selected':'')+'>Entrega em Macapá</option></select></div></div>'+
       '<div class="tot"><span>Total'+(c.credit?' (parcelado)':' (à vista)')+'</span><strong>'+money(c.total)+'</strong></div>'+
       '<div class="note">'+(c.unpriced?c.unpriced+' item(ns) com preço a confirmar pela loja. ':'')+'Itens sob encomenda têm prazo e valor confirmados no WhatsApp.</div>'+
-      '<a class="wa" id="waBtn" target="_blank" rel="noopener" href="'+waLink(c)+'"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 0 1-13.4 7.8L3 21l1.3-4.4A9 9 0 1 1 21 12z"/></svg>Finalizar pelo WhatsApp</a>';
+      '<a class="wa" id="waBtn" target="_blank" rel="noopener" href="'+waLink(c)+'"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 0 1-13.4 7.8L3 21l1.3-4.4A9 9 0 1 1 21 12z"/></svg>Finalizar pelo WhatsApp</a>'+
+      '<button type="button" class="keepbtn" data-keep="1">Continuar comprando</button>';
   }
   function waLink(c){
     var L=['Olá! Quero fazer um pedido pelo site da JC PARFUM:',''];
@@ -440,6 +690,7 @@ footer p,footer li{font-size:15px;list-style:none;margin-bottom:4px}
     else return;
     saveBag(); renderBag();
   });
+  $('#bag').addEventListener('click',function(e){if(e.target.closest('[data-keep]'))openBag(false)});
   $('#foot').addEventListener('click',function(e){var b=e.target.closest('[data-pm]'); if(!b) return; pay.method=b.dataset.pm; renderBag();});
   $('#foot').addEventListener('change',function(e){
     if(e.target.id==='inst') pay.inst=parseInt(e.target.value,10);
