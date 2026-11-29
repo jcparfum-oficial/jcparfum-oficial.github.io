@@ -152,14 +152,16 @@ section.cat{padding:44px 0 20px}
 .ch b{display:block;font-family:var(--serif);font-size:24px;color:var(--forest)}
 .ch span{color:var(--muted);font-size:14.5px}
 
-/* sacola lateral */
-aside.bag{position:fixed;top:14px;right:14px;bottom:14px;width:var(--bagw);max-width:calc(100vw - 28px);background:var(--cream);border:1px solid var(--line);border-radius:30px;box-shadow:0 20px 60px rgba(40,34,20,.28);display:flex;flex-direction:column;transform:translateX(calc(100% + 40px));opacity:0;pointer-events:none;transition:transform .28s ease,opacity .2s ease;z-index:55}
+/* sacola lateral / gaveta inferior com rolagem única suave */
+.bag-backdrop{position:fixed;inset:0;background:rgba(28,25,18,.48);opacity:0;pointer-events:none;transition:opacity .25s;z-index:54;display:none}
+aside.bag{position:fixed;top:14px;right:14px;bottom:14px;width:var(--bagw);max-width:calc(100vw - 28px);background:var(--cream);border:1px solid var(--line);border-radius:30px;box-shadow:0 20px 60px rgba(40,34,20,.28);display:flex;flex-direction:column;transform:translateX(calc(100% + 40px));opacity:0;pointer-events:none;transition:transform .28s cubic-bezier(.22,1,.36,1),opacity .2s ease;z-index:55;overflow:hidden}
 body.bag-open aside.bag{transform:none;opacity:1;pointer-events:auto}
-.bag header{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:18px 22px 14px;border-bottom:1px solid var(--line)}
-.bag header h4{font-family:var(--serif);font-size:27px;color:var(--forest);font-weight:600}
-.bag-hbtns{display:flex;align-items:center;gap:8px}
-.minbtn{padding:8px 14px;border-radius:999px;background:var(--sand);color:var(--forest);font-size:13px;font-weight:600;border:1px solid var(--line)}
-.minbtn:hover{background:var(--gold2)}
+.bag header{padding:14px 20px 12px;border-bottom:1px solid var(--line);cursor:grab;user-select:none;touch-action:none;background:var(--cream);flex-shrink:0}
+.bag-handle{width:42px;height:5px;border-radius:999px;background:#cfc3aa;margin:0 auto 10px;display:block}
+.bag-hrow{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.bag header h4{font-family:var(--serif);font-size:26px;color:var(--forest);font-weight:600;line-height:1}
+.bag-hint{font-size:11.5px;color:var(--muted)}
+.bag-scroll{flex:1;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;display:flex;flex-direction:column}
 .keepbtn{width:100%;margin-top:8px;padding:12px;border-radius:999px;border:1.5px solid var(--gold);background:transparent;color:var(--forest);font-weight:600;font-size:14px;text-align:center}
 .keepbtn:hover{background:var(--gold2)}
 .bagbar{position:fixed;right:20px;bottom:20px;background:var(--forest);color:#f6eedc;border:2px solid var(--gold2);border-radius:999px;padding:12px 20px;display:flex;align-items:center;gap:12px;box-shadow:0 14px 36px rgba(30,28,22,.35);z-index:45;font-weight:600;font-size:15px;transform:translateY(140%);opacity:0;pointer-events:none;transition:transform .25s ease,opacity .2s}
@@ -167,9 +169,8 @@ body.bag-open aside.bag{transform:none;opacity:1;pointer-events:auto}
 body.bag-open .bagbar{transform:translateY(140%);opacity:0;pointer-events:none}
 .bagbar .bcount{background:var(--gold2);color:var(--ink);min-width:26px;height:26px;border-radius:50%;display:grid;place-items:center;font-weight:700;font-size:14px}
 .bagbar .bopen{background:var(--gold2);color:var(--ink);padding:7px 14px;border-radius:999px;font-size:13px;font-weight:700}
-.toast-add{position:fixed;left:50%;top:18px;transform:translateX(-50%) translateY(-20px);background:var(--forest);color:#f6eedc;border:1px solid var(--gold2);padding:11px 18px;border-radius:999px;font-size:14.5px;font-weight:500;box-shadow:0 12px 30px rgba(0,0,0,.25);display:flex;align-items:center;gap:12px;opacity:0;pointer-events:none;transition:opacity .22s,transform .22s;z-index:70;max-width:92vw}
-.toast-add.on{opacity:1;transform:translateX(-50%) translateY(0);pointer-events:auto}
-.toast-add button{background:var(--gold2);color:var(--ink);padding:6px 14px;border-radius:999px;font-weight:700;font-size:13px;white-space:nowrap}
+@keyframes pulseBag{0%{transform:scale(1)}40%{transform:scale(1.06)}100%{transform:scale(1)}}
+.bagbar.pulse{animation:pulseBag .32s ease}
 .wmodal{position:fixed;inset:0;background:rgba(28,25,18,.6);display:none;align-items:center;justify-content:center;padding:18px;z-index:85}
 .wmodal.on{display:flex}
 .wbox{background:var(--cream);border:1px solid var(--line);border-radius:28px;max-width:520px;width:100%;padding:24px;box-shadow:0 24px 60px rgba(0,0,0,.35)}
@@ -184,7 +185,7 @@ body.bag-open .bagbar{transform:translateY(140%);opacity:0;pointer-events:none}
 .wacts .btn-send:hover{background:#1f6635}
 .iconbtn{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;background:var(--sand)}
 .iconbtn:hover{background:var(--gold2)}
-.bag .items{flex:1;overflow:auto;padding:8px 22px;min-height:140px}
+.bag .items{padding:6px 20px}
 .it{display:grid;grid-template-columns:58px 1fr;gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}
 .it img{width:58px;height:72px;object-fit:cover;border-radius:12px;background:#fff;border:1px solid var(--line)}
 .it .n{font-family:var(--serif);font-size:19px;font-weight:600;line-height:1.1}
@@ -196,7 +197,7 @@ body.bag-open .bagbar{transform:translateY(140%);opacity:0;pointer-events:none}
 .qty span{min-width:24px;text-align:center;font-weight:600;font-size:14px}
 .it .pr{font-weight:600;font-size:14.5px}
 .it .rm{font-size:12px;color:var(--clay);text-decoration:underline;margin-top:3px}
-.bag .foot{max-height:62%;overflow:auto;padding:12px 22px 18px;border-top:1px solid var(--line);background:#fbf4e6;border-radius:0 0 30px 30px}
+.bag .foot{padding:14px 20px 22px;border-top:1px solid var(--line);background:#fbf4e6;margin-top:auto}
 .field{margin-bottom:8px}.two{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 .field label{display:block;font-size:11.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-bottom:4px}
 .field select,.field input{width:100%;padding:9px 12px;border-radius:12px;border:1px solid var(--line);background:#fff;font:inherit;font-size:14.5px}
@@ -299,7 +300,10 @@ footer p,footer li{font-size:14.5px;list-style:none;margin-bottom:4px}
   .ch{padding:16px 18px;border-radius:20px}
   .ch b{font-size:20px}
   .fgrid{grid-template-columns:1fr;gap:18px}
-  aside.bag{top:auto;left:8px;right:8px;bottom:8px;width:auto;max-width:none;max-height:84vh;transform:translateY(calc(100% + 40px))}
+  .bag-backdrop{display:block}
+  body.bag-open .bag-backdrop{opacity:1;pointer-events:auto}
+  body.bag-open{overflow:hidden}
+  aside.bag{top:auto;left:0;right:0;bottom:0;width:100%;max-width:none;height:auto;max-height:86vh;border-radius:26px 26px 0 0;transform:translateY(105%)}
   .bagbar{left:12px;right:12px;bottom:12px;justify-content:space-between;padding:11px 16px;font-size:14px}
 }
 </style>
@@ -382,16 +386,22 @@ footer p,footer li{font-size:14.5px;list-style:none;margin-bottom:4px}
   <div class="pbox" id="pbox"></div>
 </div>
 
+<div class="bag-backdrop" id="bagBackdrop"></div>
 <aside class="bag" id="bag" aria-label="Sacola">
-  <header>
-    <h4>Sua sacola</h4>
-    <div class="bag-hbtns">
-      <button type="button" class="minbtn" id="minBag">Minimizar</button>
-      <button type="button" class="iconbtn" id="closeBag" aria-label="Minimizar sacola"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M5 5l14 14M19 5L5 19"/></svg></button>
+  <header id="bagHeader" title="Toque ou arraste para esconder a sacola">
+    <span class="bag-handle"></span>
+    <div class="bag-hrow">
+      <div>
+        <h4>Sua sacola</h4>
+        <span class="bag-hint">Arraste para baixo ou toque fora para esconder</span>
+      </div>
+      <button type="button" class="iconbtn" id="closeBag" aria-label="Esconder sacola"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 9l6 6 6-6"/></svg></button>
     </div>
   </header>
-  <div class="items" id="items"></div>
-  <div class="foot" id="foot"></div>
+  <div class="bag-scroll" id="bagScroll">
+    <div class="items" id="items"></div>
+    <div class="foot" id="foot"></div>
+  </div>
 </aside>
 
 <button type="button" class="bagbar" id="bagBar" aria-label="Abrir sacola">
@@ -399,7 +409,6 @@ footer p,footer li{font-size:14.5px;list-style:none;margin-bottom:4px}
   <span id="btext">Sacola · R$ 0,00</span>
   <span class="bopen">Ver sacola</span>
 </button>
-<div class="toast-add" id="toastAdd"><span id="toastTxt"></span><button type="button" id="toastBagBtn">Ver sacola</button></div>
 
 <div class="wmodal" id="wmodal" role="dialog" aria-modal="true" aria-labelledby="wtitle">
   <div class="wbox">
@@ -746,38 +755,111 @@ footer p,footer li{font-size:14.5px;list-style:none;margin-bottom:4px}
     }
   });
 
-  /* adicionar à sacola, minimizar e continuar comprando */
-  var toastTimer;
-  function openBag(o){ document.body.classList.toggle('bag-open', !!o); }
-  function showAddToast(msg){
-    $('#toastTxt').textContent = msg;
-    $('#toastAdd').classList.add('on');
-    clearTimeout(toastTimer);
-    toastTimer = setTimeout(function(){ $('#toastAdd').classList.remove('on'); }, 3200);
+  /* adicionar à sacola, barra flutuante e gesto de arrastar para esconder/abrir */
+  var bagEl = $('#bag'), bagHeader = $('#bagHeader'), bagScroll = $('#bagScroll'), bagBar = $('#bagBar');
+  function openBag(o){
+    bagEl.style.transform = '';
+    bagEl.style.transition = '';
+    document.body.classList.toggle('bag-open', !!o);
+  }
+  function pulseBar(){
+    bagBar.classList.remove('pulse');
+    void bagBar.offsetWidth;
+    bagBar.classList.add('pulse');
   }
   function addToBag(id, btnEl){
     var p=byId(id), st=stockInfo(p), it=bag.filter(function(x){return x.id===p.id})[0];
     if (it){
       if(it.q<st.max){ it.q++; }
-      else { showAddToast('Limite disponível em estoque atingido ('+st.max+' un.)'); return; }
+      else {
+        if(btnEl){ var o0=btnEl.textContent; btnEl.textContent='Máx. '+st.max+' un.'; setTimeout(function(){btnEl.textContent=o0},1200); }
+        pulseBar(); return;
+      }
     } else {
       bag.push({id:p.id,q:1});
     }
-    saveBag(); renderBag();
+    saveBag(); renderBag(); pulseBar();
     if(btnEl){
       var orig = btnEl.textContent;
       btnEl.textContent = 'Adicionado (' + (it ? it.q : 1) + ')';
-      setTimeout(function(){ btnEl.textContent = orig; }, 1100);
-    }
-    if (!document.body.classList.contains('bag-open')) {
-      showAddToast(p.name + ' adicionado à sacola');
+      setTimeout(function(){ btnEl.textContent = orig; }, 1000);
     }
   }
   $('#openBag').onclick=function(){openBag(!document.body.classList.contains('bag-open'))};
-  $('#closeBag').onclick=function(){openBag(false)};
-  $('#minBag').onclick=function(){openBag(false)};
-  $('#bagBar').onclick=function(){$('#toastAdd').classList.remove('on');openBag(true)};
-  $('#toastBagBtn').onclick=function(){$('#toastAdd').classList.remove('on');openBag(true)};
+  $('#closeBag').onclick=function(e){e.stopPropagation();openBag(false)};
+  $('#bagBackdrop').onclick=function(){openBag(false)};
+  bagBar.onclick=function(){openBag(true)};
+
+  /* Gesto de arrastar na barra inferior (puxar para cima abre a sacola) */
+  (function(){
+    var sy=0;
+    bagBar.addEventListener('touchstart',function(e){ sy=e.touches[0].clientY; },{passive:true});
+    bagBar.addEventListener('touchend',function(e){
+      var dy=e.changedTouches[0].clientY - sy;
+      if(dy < -20) openBag(true);
+    },{passive:true});
+  })();
+
+  /* Gesto de arrastar no cabeçalho da sacola (ou tocar nele / puxar para baixo no topo da lista) para esconder */
+  (function(){
+    var startY=0, dy=0, dragging=false, moved=false;
+    function start(y){
+      startY=y; dy=0; dragging=true; moved=false;
+      bagEl.style.transition='none';
+    }
+    function move(y, e){
+      if(!dragging) return;
+      dy = y - startY;
+      if(Math.abs(dy) > 6) moved = true;
+      if(dy > 0){
+        if(e && e.cancelable) e.preventDefault();
+        bagEl.style.transform = 'translateY('+dy+'px)';
+      }
+    }
+    function end(){
+      if(!dragging) return;
+      dragging=false;
+      bagEl.style.transition='';
+      bagEl.style.transform='';
+      if(dy > 55 || !moved){
+        openBag(false);
+      }
+    }
+    bagHeader.addEventListener('touchstart',function(e){ start(e.touches[0].clientY); },{passive:true});
+    bagHeader.addEventListener('touchmove',function(e){ move(e.touches[0].clientY, e); },{passive:false});
+    bagHeader.addEventListener('touchend',end);
+    bagHeader.addEventListener('mousedown',function(e){ if(e.target.closest('#closeBag')) return; start(e.clientY); });
+    window.addEventListener('mousemove',function(e){ if(dragging) move(e.clientY, e); });
+    window.addEventListener('mouseup',function(){ if(dragging) end(); });
+
+    /* Também permite puxar a sacola para baixo quando a rolagem interna está no topo */
+    var sStartY=0, sPulling=false, sDy=0;
+    bagScroll.addEventListener('touchstart',function(e){
+      if(bagScroll.scrollTop <= 0){ sStartY = e.touches[0].clientY; sPulling = true; sDy = 0; }
+      else { sPulling = false; }
+    },{passive:true});
+    bagScroll.addEventListener('touchmove',function(e){
+      if(!sPulling) return;
+      sDy = e.touches[0].clientY - sStartY;
+      if(sDy > 10 && bagScroll.scrollTop <= 0){
+        if(e.cancelable) e.preventDefault();
+        bagEl.style.transition='none';
+        bagEl.style.transform='translateY('+(sDy-10)+'px)';
+      } else if(sDy < 0){
+        sPulling = false;
+        bagEl.style.transition='';
+        bagEl.style.transform='';
+      }
+    },{passive:false});
+    bagScroll.addEventListener('touchend',function(){
+      if(!sPulling) return;
+      sPulling = false;
+      bagEl.style.transition='';
+      bagEl.style.transform='';
+      if(sDy > 75) openBag(false);
+    },{passive:true});
+  })();
+
   document.addEventListener('keydown',function(e){if(e.key==='Escape'){openBag(false);$('#pmodal').classList.remove('on');$('#wmodal').classList.remove('on');}});
 
   $('#list').addEventListener('click',function(e){
